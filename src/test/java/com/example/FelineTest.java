@@ -35,7 +35,6 @@ class FelineTest {
         Assertions.assertEquals(1, kittens);
     }
 
-    // ✅ Параметризованный тест для getKittens(int)
     @ParameterizedTest
     @ValueSource(ints = {0, 1, 3, 5, 10})
     void getKittens_withArgsReturnsPassedValue(int kittensCount) {

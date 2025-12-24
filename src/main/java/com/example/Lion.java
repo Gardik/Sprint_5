@@ -5,9 +5,9 @@ import java.util.List;
 public class Lion {
 
     private final boolean hasMane;
-    private final LionFeline feline; // зависимость по интерфейсу
+    private final Feline feline;
 
-    public Lion(String sex, LionFeline feline) throws Exception {
+    public Lion(String sex, Feline feline) throws Exception {
         if ("Самец".equals(sex)) {
             this.hasMane = true;
         } else if ("Самка".equals(sex)) {
@@ -15,7 +15,7 @@ public class Lion {
         } else {
             throw new Exception("Используйте допустимые значения пола животного - самец или самка");
         }
-        this.feline = feline; // инъекция зависимости
+        this.feline = feline;
     }
 
     public int getKittens() {
@@ -30,3 +30,4 @@ public class Lion {
         return feline.eatMeat();
     }
 }
+

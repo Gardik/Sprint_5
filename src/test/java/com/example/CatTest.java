@@ -13,11 +13,11 @@ import java.util.List;
 class CatTest {
 
     @Mock
-    private Feline feline;   // мок зависимости
+    private Feline feline;   // было Predator
 
     @Test
     void getSound_returnsMeow() {
-        Cat cat = new Cat(feline);     // передаём мок
+        Cat cat = new Cat(feline);   // передаём Feline
 
         String sound = cat.getSound();
 
@@ -25,11 +25,11 @@ class CatTest {
     }
 
     @Test
-    void getFood_returnsPredatorFood() throws Exception {
+    void getFood_returnsPredatorFoodFromFeline() throws Exception {
         Mockito.when(feline.eatMeat())
                 .thenReturn(List.of("Животные", "Птицы", "Рыба"));
 
-        Cat cat = new Cat(feline);     // передаём мок
+        Cat cat = new Cat(feline);
 
         List<String> food = cat.getFood();
 

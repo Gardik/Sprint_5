@@ -1,6 +1,7 @@
 package com.example;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -15,7 +16,7 @@ import java.util.List;
 class LionTest {
 
     @Mock
-    private LionFeline feline;
+    private Feline feline;
 
     @ParameterizedTest
     @CsvSource({
@@ -29,12 +30,7 @@ class LionTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {
-            "Верблюд",
-            "Кот",
-            "",
-            "  "
-    })
+    @ValueSource(strings = {"Верблюд", "Кот", "", "  "})
     void constructor_throwsExceptionForInvalidSex(String sex) {
         Exception exception = Assertions.assertThrows(
                 Exception.class,
@@ -47,28 +43,23 @@ class LionTest {
         );
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void getKittens_returnsValueFromFeline() throws Exception {
-
         Mockito.when(feline.getKittens()).thenReturn(3);
 
         Lion lion = new Lion("Самец", feline);
-
         int actual = lion.getKittens();
-
 
         Assertions.assertEquals(3, actual);
         Mockito.verify(feline).getKittens();
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void getFood_returnsListFromFeline() throws Exception {
-
         List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
         Mockito.when(feline.eatMeat()).thenReturn(expectedFood);
 
         Lion lion = new Lion("Самка", feline);
-
         List<String> actual = lion.getFood();
 
         Assertions.assertEquals(expectedFood, actual);
